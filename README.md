@@ -173,18 +173,17 @@ provider allows it: [custom domains for SaaS](https://customdomain.ai/custom-dom
 <!-- facts:start -->
 ## Facts and sources
 
-Read from the live endpoints on 2026-10-30. Every number in this README traces to a row here or to a source named
+Read from the live endpoints; the plan rows follow the December 2026 pricing change. Every number in this README traces to a row here or to a source named
 where it is used. If one does not, open an issue with the file and line.
 
 | Fact | Value | Source |
 |---|---|---|
-| DNS providers known | 189 | [`/v1/providers/census`](https://api.customdomain.ai/v1/providers/census) |
-| Automatic path | 73: 66 by scoped API key, 6 by provider sign-in (OAuth), 1 by one-click setup (Domain Connect) | census `mode` |
-| Exact records and provider steps | 116 | census `mode` |
+| DNS providers known | See the live list | [`/v1/providers/census`](https://api.customdomain.ai/v1/providers/census) |
+| Automatic path | Providers whose `mode` is `api` (scoped API key), `oauth` (provider sign-in) or `dc` (Domain Connect, one-click setup) | census `mode` |
+| Exact records and provider steps | Providers whose `mode` is `manual` | census `mode` |
 | Going live | No TXT ownership record. A domain goes `live` when every record resolves. Statuses: `pending`, `propagating`, `live`, `failed` | [Connections](https://docs.customdomain.ai/docs/concepts/connections) |
-| HTTPS on the CustomDomain™ edge | Growth and up. On Starter and Startup, domains point at your servers and you serve TLS | [`/v1/plans`](https://api.customdomain.ai/v1/plans) |
-| Plans | Starter $10 a month, 10 domains a year, hard cap. Startup $149 a month, 600 a year. Growth $649 a month, 600 a year. Premium and Enterprise by contract, 12,000 a year. 14 day trial on Starter, Startup and Growth | [`/v1/plans`](https://api.customdomain.ai/v1/plans) |
-| Free to start | A new workspace connects its first ten domains free. No card needed to sign up | [Plans and quotas](https://docs.customdomain.ai/docs/billing/plans-and-quotas) |
+| HTTPS on the CustomDomain™ edge | Scale and up. On Core, domains point at your servers and you serve TLS | [`/v1/plans`](https://api.customdomain.ai/v1/plans) |
+| Plans | Core $99 a month, includes 100 domains connected each month. Scale $899 a month, includes 1,000 a month. Enterprise by contract. No free trial on any plan. Past the included domains, connections are recorded and keep working | [`/v1/plans`](https://api.customdomain.ai/v1/plans) |
 | REST API | 163 operations on 140 paths, OpenAPI 3.1.0 | [`/v1/openapi.json`](https://api.customdomain.ai/v1/openapi.json) |
 | MCP server | `customdomain-mcp` 0.6.0, 20 tools. Buying a domain through MCP is off on the hosted service | [`mcp.json`](https://mcp.customdomain.ai/.well-known/agent/mcp.json) |
 
@@ -193,7 +192,7 @@ Check the provider split yourself:
 ```sh
 curl -s https://api.customdomain.ai/v1/providers/census \
   | python3 -c 'import json,sys,collections; d=json.load(sys.stdin); print(d["count"], collections.Counter(p["mode"] for p in d["providers"]))'
-# 189 Counter({'manual': 116, 'api': 66, 'oauth': 6, 'dc': 1})
+# prints the provider count, then the count per mode
 ```
 <!-- facts:end -->
 
