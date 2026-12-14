@@ -4,7 +4,7 @@ Instructions for AI coding agents working with this repository or implementing c
 
 ## What this is
 
-CustomDomain™ (customdomain.ai) is managed infrastructure that lets a platform's users connect their own domain in one click: automatic DNS configuration, value-checked verification against public DNS, and automatic SSL/TLS issuance and renewal. 178 DNS and registrar providers are catalogued: 62 have an automatic path (55 by scoped API token, 6 by provider OAuth, 1 by provider-hosted one-click setup) and 116 use a guided manual flow with automatic verification. The live breakdown is public at `GET https://api.customdomain.ai/v1/providers/census`.
+CustomDomain™ (customdomain.ai) is managed infrastructure that lets a platform's users connect their own domain in one click: automatic DNS configuration, value-checked verification against public DNS, and automatic SSL/TLS issuance and renewal. Each DNS and registrar provider is catalogued with the best connection method it allows: automatic setup where the provider allows it, and a guided flow with automatic verification for the rest. One-click covers only some providers, not all of them. The live breakdown is public at `GET https://api.customdomain.ai/v1/providers/census`.
 
 There is no separate ownership-challenge step and no TXT verification token. Control of the zone is proven by the rail that wrote the records (an OAuth authorization, a one-click apply, or a scoped API token), or on the manual path by the records themselves appearing in public DNS with the exact expected values.
 
@@ -54,7 +54,7 @@ Docs: https://docs.customdomain.ai/docs/mcp/overview
 - Embeddable widget: https://customdomain.ai/connect-domain-widget (npm: `customdomain-js`)
 - Widget token minting: https://docs.customdomain.ai/docs/authentication/widget-tokens
 - MCP server source: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp
-- Sign up (no card needed; every workspace has a default API key and its first ten domains are free): https://app.customdomain.ai/signup
+- Sign up (every workspace has a default API key; Sandbox is free for testing and there is no free trial on a paid plan): https://app.customdomain.ai/signup
 - Questions this file does not answer: connect@customdomain.ai
 
 ## Conventions for edits in this repo

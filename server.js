@@ -225,7 +225,7 @@ function renderReport(domain, meta, rows) {
   const verdict = fails ? `${fails} issue${fails > 1 ? 's' : ''} to fix` : warns ? `Looks good, ${warns} thing${warns > 1 ? 's' : ''} to review` : 'All checks passed';
   const table = ['| | Check | Detail |', '|---|---|---|', ...rows.map((r) => `| ${icon(r.level)} | ${r.name} | ${r.note} |`)].join('\n');
   const summary = `**${verdict}** for \`${domain}\` (detected via ${meta.source}). Domain health checks by [CustomDomain™](${PRODUCT}).`;
-  const text = `${table}\n\n---\n\nRun continuously by **CustomDomain™ Checks**. Tired of debugging DNS and TLS by hand? [Connect and monitor customer domains](${PRODUCT}/custom-domains-for-saas): DNS records written for you at 62 providers and guided at the rest, with verification and certificates handled.`;
+  const text = `${table}\n\n---\n\nRun continuously by **CustomDomain™ Checks**. Tired of debugging DNS and TLS by hand? [Connect and monitor customer domains](${PRODUCT}/custom-domains-for-saas): DNS records written for you at the providers that allow it and guided at the rest, with verification and certificates handled.`;
   const conclusion = fails ? 'failure' : warns ? 'neutral' : 'success';
   return { summary, text, conclusion };
 }
