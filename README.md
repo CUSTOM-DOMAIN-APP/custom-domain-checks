@@ -173,7 +173,7 @@ provider allows it: [custom domains for SaaS](https://customdomain.ai/custom-dom
 <!-- facts:start -->
 ## Facts and sources
 
-Plan rows updated December 2026 with the pricing change; the other rows were read from the live endpoints on 2026-10-30. Every number in this README traces to a row here or to a source named
+Plan rows updated December 2026 with the pricing change; the REST API and MCP server rows were read from the live endpoints on 2026-12-25; the other rows were read on 2026-10-30. Every number in this README traces to a row here or to a source named
 where it is used. If one does not, open an issue with the file and line.
 
 | Fact | Value | Source |
@@ -184,8 +184,8 @@ where it is used. If one does not, open an issue with the file and line.
 | Going live | No TXT ownership record. A domain goes `live` when every record resolves. Statuses: `pending`, `propagating`, `live`, `failed` | [Connections](https://docs.customdomain.ai/docs/concepts/connections) |
 | HTTPS on the CustomDomain™ edge | Scale and up. On Core, domains point at your servers and you serve TLS | [`/v1/plans`](https://api.customdomain.ai/v1/plans) |
 | Plans | Core $99 a month, includes 100 domains connected each month. Scale $899 a month, includes 1,000 a month. Enterprise by contract. No free trial on any plan. Past the included domains, connections are recorded and keep working | [`/v1/plans`](https://api.customdomain.ai/v1/plans) |
-| REST API | 163 operations on 140 paths, OpenAPI 3.1.0 | [`/v1/openapi.json`](https://api.customdomain.ai/v1/openapi.json) |
-| MCP server | `customdomain-mcp` 0.6.0, 20 tools. Buying a domain through MCP is off on the hosted service | [`mcp.json`](https://mcp.customdomain.ai/.well-known/agent/mcp.json) |
+| REST API | 245 operations on 209 paths, OpenAPI 3.1.0 | [`/v1/openapi.json`](https://api.customdomain.ai/v1/openapi.json) |
+| MCP server | `customdomain-mcp` 0.9.0, 29 tools: applications, API keys, widget tokens, webhooks, connection status and diagnosis, usage, members and the audit log | [`mcp.json`](https://mcp.customdomain.ai/.well-known/agent/mcp.json) |
 
 Check the provider split yourself:
 
